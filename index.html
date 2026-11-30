@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coming soon</title>
+<meta name="description" content="Coming soon.">
+<meta name="theme-color" content="#0a1326">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="fonts/CedarvilleCursive-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GreatVibes-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");
+</script>
+<style>
+  @font-face {
+    font-family: "Cedarville Cursive";
+    src: url("fonts/CedarvilleCursive-latin.woff2") format("woff2");
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Great Vibes";
+    src: url("fonts/GreatVibes-latin.woff2") format("woff2");
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Notice Serif";
+    src: url("fonts/SourceSerif4-latin.woff2") format("woff2");
+    font-display: swap;
+  }
+
+  :root {
+    color-scheme: dark;
+    --gold: #c9a45c;
+    --ink: #1f2440;          /* black-blue ink, first entries */
+    --ink2: #20357f;         /* blue ink, later entries */
+    --paper: #f3ecda;
+    --reserve: 225px;        /* room kept for the heading and notice */
+    --k: 1.13;               /* book width per px of height left */
+    --hand: "Cedarville Cursive", "Segoe Script", cursive;
+    --script: "Great Vibes", "Segoe Script", cursive;
+    --serif: "Notice Serif", Georgia, serif;
+  }
+
+  * { box-sizing: border-box; }
+  ::selection { background: rgba(201, 164, 92, .35); }
+  .page ::selection { background: rgba(31, 36, 64, .18); }
+
+  html, body { margin: 0; min-height: 100%; overflow-x: clip; }
+  body {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    /* navy felt desk pad, lit from the upper left */
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .65 0 0 0 0 .8 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+      radial-gradient(130% 110% at 22% 12%, #172545 0%, #0c162d 45%, #050a16 100%);
+    color: #d9cfb8;
+    font-family: var(--serif);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: clamp(.4rem, 1.6vh, 1.2rem);
+    padding: clamp(.8rem, 2.6vh, 1.8rem) clamp(.75rem, 3vw, 2rem) 0;
+  }
+
+  /* ---------- the book ---------- */
+  .book {
+    container-type: inline-size;
+    position: relative;
+    width: min(1120px, 94vw);
+    transform: rotate(-.6deg);
+  }
+  @media (min-width: 761px) {
+    .book { width: min(1120px, 94vw, calc((100dvh - var(--reserve)) * var(--k))); }
+  }
+
+  /* cloth-covered boards: woven texture, small squares, real thickness, contact shadow */
+  .cover {
+    position: relative;
+    padding: .9cqw 1cqw 1cqw;
+    border-radius: .5cqw;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .3' numOctaves='1' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .14 0'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.3 .9' numOctaves='1' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),
+      linear-gradient(135deg, #22336a 0%, #15224a 50%, #0e1838 100%);
+    box-shadow:
+      0 .22cqw 0 #0c1534,
+      .05cqw .34cqw 0 #070c20,
+      .2cqw .5cqw .5cqw rgba(0, 0, 0, .55),
+      .9cqw 1.5cqw 2.4cqw rgba(0, 0, 0, .42),
+      inset 0 1px 0 rgba(255, 255, 255, .07);
+  }
+
+  .spread {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* page stacks: page 46 of a thick book, so a thin stack on the left, a thick one on the right */
+  .sheet.left {
+    filter: drop-shadow(-1px .5px 0 #dccfa9) drop-shadow(-1px .5px 0 #c3b186) drop-shadow(-1px .6px 0 #d6c79c) drop-shadow(0 .15cqw .25cqw rgba(0, 0, 0, .35));
+  }
+  .sheet.right {
+    filter: drop-shadow(1px .5px 0 #dccfa9) drop-shadow(1px .5px 0 #c3b186) drop-shadow(1px .5px 0 #d8c9a0)
+            drop-shadow(1px .5px 0 #c1ae82) drop-shadow(1px .5px 0 #d9caa2) drop-shadow(1px .5px 0 #bba776)
+            drop-shadow(1px .6px 0 #a8935f) drop-shadow(0 .15cqw .25cqw rgba(0, 0, 0, .35));
+  }
+
+  .page {
+    --f: 1.62cqw;                         /* handwriting size */
+    --l: calc(var(--f) * 1.6);            /* rule pitch */
+    --top: calc(var(--l) * 1.35);
+    --rule: calc(var(--top) - .44em);     /* rules meet the baselines */
+    --m: 3.4cqw;                          /* red margin */
+    position: relative;
+    height: 100%;
+    padding: var(--top) 3.6cqw calc(var(--l) * 1.6) 4.5cqw;
+    font-family: var(--hand);
+    font-weight: 400;
+    font-size: var(--f);
+    line-height: var(--l);
+    color: var(--ink);
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
+      var(--edge),
+      linear-gradient(to bottom, rgba(150, 110, 50, .1), transparent 4%, transparent 95%, rgba(150, 110, 50, .12)),
+      linear-gradient(to right,
+        transparent var(--m), rgba(190, 64, 64, .45) var(--m), rgba(190, 64, 64, .45) calc(var(--m) + 1px),
+        transparent calc(var(--m) + 1px), transparent calc(var(--m) + 3px),
+        rgba(190, 64, 64, .45) calc(var(--m) + 3px), rgba(190, 64, 64, .45) calc(var(--m) + 4px), transparent calc(var(--m) + 4px)),
+      repeating-linear-gradient(to bottom,
+        transparent 0 calc(var(--l) - 1px),
+        rgba(70, 92, 140, .22) calc(var(--l) - 1px) var(--l));
+    background-color: var(--paper);
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    background-size: auto, 100% 100%, 100% 100%, 100% 100%, 100% calc(100% - var(--rule) - var(--l) * 1.3);
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 var(--rule);
+    /* page tops arch up and dip into the spine */
+    -webkit-mask: var(--shape) 0 0 / 100% 100% no-repeat;
+    mask: var(--shape) 0 0 / 100% 100% no-repeat;
+  }
+  .page.left {
+    --edge: linear-gradient(to right, rgba(160, 118, 52, .2), transparent 8%);
+    --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 .9 Q55 -.7 100 1.9 L100 98.3 Q55 100.7 0 99.2 Z'/%3E%3C/svg%3E");
+  }
+  .page.right {
+    --edge: linear-gradient(to left, rgba(160, 118, 52, .2), transparent 8%);
+    --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 1.9 Q45 -.7 100 .9 L100 99.2 Q45 100.7 0 98.3 Z'/%3E%3C/svg%3E");
+  }
+  /* gutter: the page curves down into the spine */
+  .page::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(var(--dir), transparent 0, transparent 70%, rgba(255, 248, 228, .16) 81%,
+      rgba(90, 62, 24, .2) 92%, rgba(36, 24, 8, .55) 99.3%, rgba(20, 12, 2, .8) 100%);
+  }
+  .page.left::after { --dir: to right; }
+  .page.right::after { --dir: to left; }
+
+  /* printed page numbers: even on the left, odd on the right */
+  .page::before {
+    content: attr(data-p);
+    position: absolute;
+    top: calc(var(--l) * .4);
+    font-family: var(--serif);
+    font-size: .58em;
+    color: rgba(60, 72, 104, .6);
+  }
+  .page.left::before { left: 2.2cqw; }
+  .page.right::before { right: 2.2cqw; }
+
+  /* the handwriting: displaced so no two letters match, with uneven ink */
+  .hand { filter: url(#hand); }
+  .page p, .page h2 { margin: 0; font-weight: inherit; }
+  .ln { display: block; white-space: nowrap; transform-origin: left 70%; }
+  .gap { height: var(--l); }
+  .caption { font-size: 1.24em; }
+  .page h2 {
+    display: inline-block;
+    font-size: 1.1em;
+    padding-right: .35em;
+    line-height: var(--l);
+    background: var(--ul) no-repeat 0 calc(100% - .06em) / 100% .45em;
+    transform-origin: left 80%;
+  }
+  .page h2:nth-of-type(3n+1) {
+    --ul: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 5.8 C40 4.9 120 6.6 186 3.2' fill='none' stroke='%231f2440' stroke-opacity='.8' stroke-width='1.3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    transform: rotate(-.7deg);
+  }
+  .page h2:nth-of-type(3n+2) {
+    --ul: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M4 6.4 C60 5.6 130 5.1 196 6 L199 4.6' fill='none' stroke='%231f2440' stroke-opacity='.8' stroke-width='1.3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    transform: rotate(.25deg);
+  }
+  .page h2:nth-of-type(3n) {
+    --ul: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M1 5 C70 6.2 140 4.2 192 5.4' fill='none' stroke='%231f2440' stroke-opacity='.8' stroke-width='1.3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    transform: rotate(-.3deg);
+  }
+  .ind { padding-left: 1.5em; }
+  .ind2 { padding-left: 3.2em; }
+  .ln:nth-child(3n) { transform: translateX(.12em) rotate(-.35deg); }
+  .ln:nth-child(4n+1) { transform: rotate(.3deg); }
+  .ln:nth-child(5n+2) { transform: translateX(-.14em) rotate(-.15deg); }
+  .ln:nth-child(7n+4) { transform: translateX(.08em) rotate(.45deg); }
+  .ink2 { color: var(--ink2); }
+  s {
+    text-decoration: none;
+    padding: 0 .12em;
+    margin: 0 -.12em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.6 C30 5.7 70 4.5 99 3.3' stroke='%2320357f' stroke-width='1.2' stroke-linecap='round' fill='none' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat 0 58% / 100% .5em;
+  }
+
+  /* only the newest line is written as the page loads */
+  @keyframes write {
+    0%       { clip-path: inset(-30% 100% -30% 0); }
+    40%, 46% { clip-path: inset(-30% 52% -30% 0); }
+    72%, 76% { clip-path: inset(-30% 22% -30% 0); }
+    100%     { clip-path: inset(-30% -1% -30% 0); }
+  }
+  .js .fresh { clip-path: inset(-30% 100% -30% 0); }
+  .js.writing .fresh { animation: write 5s cubic-bezier(.4, .1, .6, 1) .5s both; }
+
+  /* one satin ribbon: out of the headband, lying on the page beside the crease in a gentle curve,
+     over the bottom edge and the board, then flat on the desk */
+  .ribbon, .tail {
+    position: absolute;
+    z-index: 2;
+    left: calc(50% - 2cqw);
+    width: 10cqw;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .ribbon {
+    top: -.9cqw;
+    height: calc(100% + .9cqw);
+    filter: drop-shadow(.12cqw .14cqw .1cqw rgba(60, 40, 10, .38));
+  }
+  .tail {
+    top: 100%;
+    height: 8cqw;
+    filter: drop-shadow(.14cqw .2cqw .12cqw rgba(0, 0, 0, .6));
+  }
+
+  /* spine hollow behind the pages, and the headband the ribbon comes out of */
+  .cover::before {
+    content: "";
+    position: absolute;
+    left: calc(50% - 1.3cqw);
+    width: 2.6cqw;
+    top: 0;
+    bottom: 0;
+    border-radius: .3cqw;
+    background: linear-gradient(90deg, rgba(0, 0, 0, .4), rgba(0, 0, 0, .12) 30% 70%, rgba(0, 0, 0, .4));
+  }
+  .spread::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: calc(50% - .9cqw);
+    top: -.55cqw;
+    width: 1.8cqw;
+    height: .7cqw;
+    border-radius: .35cqw;
+    background: repeating-linear-gradient(90deg, #c9a45c 0 .2cqw, #1a2752 .2cqw .4cqw);
+    box-shadow: 0 .1cqw .15cqw rgba(0, 0, 0, .5);
+  }
+  /* the same lamp at the upper left falls across the paper */
+  .cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(120% 90% at 18% 8%, rgba(255, 250, 235, .07), transparent 55%, rgba(30, 20, 5, .1));
+  }
+
+  /* the pen, cap posted, put down on the desk: a right-hander leaves it nib toward the upper left */
+  .pen {
+    position: absolute;
+    z-index: 3;
+    filter: drop-shadow(.04cqw .07cqw .05cqw rgba(0, 0, 0, .75)) drop-shadow(.45cqw .7cqw .6cqw rgba(0, 0, 0, .45));
+    pointer-events: none;
+    width: 42cqw;
+    left: 57%;
+    top: calc(100% + 2.5cqw);
+  }
+  .pen svg { display: block; width: 100%; transform: rotate(-168deg) scaleY(-1); }
+  .book { margin-bottom: 9.5cqw; }
+  @media (min-width: 1101px) and (min-aspect-ratio: 16/10) {
+    :root { --k: 1.3; }
+    .book { margin-bottom: 0; }
+    .pen { left: calc(100% - 11cqw); top: 38%; }
+    .pen svg { transform: rotate(-112deg); }
+  }
+
+  /* ---------- below the book ---------- */
+  .soon {
+    margin: clamp(1.4rem, 4vh, 2.6rem) 0 0;
+    font-family: var(--script);
+    font-weight: 400;
+    font-size: clamp(2.6rem, 4.2vh + 1.4rem, 4.6rem);
+    line-height: 1;
+    color: var(--gold);
+    text-shadow: 0 1px 0 rgba(0, 0, 0, .35);
+  }
+
+  footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 1rem clamp(1.2rem, 4vw, 3rem) 1rem;
+  }
+  .notice {
+    margin: 0;
+    max-width: 34rem;
+    text-align: right;
+    text-wrap: pretty;
+    font-size: .85rem;
+    line-height: 1.5;
+    color: #9d927d;
+  }
+  /* wide screens: the notice sits in the lower-right corner, beside the heading, so the book can be larger */
+  @media (min-width: 1200px) and (min-aspect-ratio: 16/10) {
+    :root { --reserve: 140px; }
+    footer { position: absolute; right: 0; bottom: 0; }
+    footer .notice { max-width: 22rem; }
+  }
+
+  /* ---------- phones: one page, like a photo of the left-hand page ---------- */
+  @media (max-width: 760px) {
+    .book { transform: rotate(-.4deg); }
+    .spread { grid-template-columns: 1fr; }
+    .sheet.right { display: none; }
+    .page { --f: 3.55cqw; --m: 4.6cqw; padding: var(--top) 8cqw calc(var(--l) * 1.4) 6.4cqw; }
+    .page.left::before { left: 2.6cqw; }
+    .cover { padding: 1.6cqw 1.8cqw 1.8cqw; border-radius: 1cqw; }
+    .cover::before, .spread::before { display: none; }
+    .ribbon, .tail { left: calc(100% - 17.4cqw); width: 18cqw; transform: scaleX(-1); }
+    .ribbon { top: -1cqw; height: calc(100% + 1cqw); filter: drop-shadow(-.2cqw .25cqw .18cqw rgba(60, 40, 10, .38)); }
+    .tail { height: 14.4cqw; filter: drop-shadow(-.25cqw .35cqw .2cqw rgba(0, 0, 0, .6)); }
+    .book { margin-bottom: 19cqw; }
+    .pen { width: 84cqw; left: 0; top: calc(100% + 3cqw); }
+    .soon { margin-top: 1.4rem; }
+    footer { justify-content: center; padding-bottom: 1.4rem; }
+    .notice { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <div class="book" role="img" aria-label="An open lawyer's record book with handwritten notes on a fictional criminal case, a ribbon bookmark, and a fountain pen beside it.">
+    <div class="cover">
+      <div class="spread" aria-hidden="true">
+        <div class="sheet left">
+          <section class="page left" data-p="46">
+            <div class="hand">
+              <p class="caption"><span class="ln">People of the Philippines</span><span class="ln">&emsp;vs. Juan dela Cruz y Pinpin</span></p>
+              <div class="gap"></div>
+              <p class="ln">Criminal Case No. R-MNL-26-04180-CR</p>
+              <p class="ln">For: Murder</p>
+              <div class="gap"></div>
+              <p class="ln">Regional Trial Court of Manila City, Branch 1</p>
+              <p class="ln">Presiding Judge: Hon. Aurelio D. Manalastas</p>
+              <p class="ln">Public Prosecutor: ACP Teresita G. Villacorta</p>
+              <p class="ln">Defense Counsel: Atty. Miguel R. Sandoval</p>
+              <p class="ln">Victim: Ramon S. Abesamis (deceased)</p>
+              <p class="ln">Accused: detained, Manila City Jail. No bail rec.</p>
+              <div class="gap"></div>
+              <h2>Case history</h2>
+              <p class="ln ind">Nov. 12, 2026 — Incident; warrantless arrest</p>
+              <p class="ln ind">Nov. 13, 2026 — Information filed (inquest)</p>
+              <p class="ln ind">Nov. 18, 2026 — Arraignment and pre-trial</p>
+              <p class="ln ind">Plea: Not guilty. Pre-trial terminated.</p>
+              <div class="gap"></div>
+              <h2>Incident notes</h2>
+              <p class="ln">Victim found near the east service gate of a</p>
+              <p class="ln">public market in Sampaloc, Manila, about</p>
+              <p class="ln">10:40 p.m. Info: treachery + evid. premed.</p>
+            </div>
+          </section>
+        </div>
+
+        <div class="sheet right">
+          <section class="page right" data-p="47">
+            <div class="hand">
+              <h2>Next hearing</h2>
+              <p class="ln ind"><s>Dec. 9, 2026</s> <span class="ink2">Dec. 16, 2026, 8:30 a.m.</span></p>
+              <p class="ln ind">Initial presentation of prosecution evidence</p>
+              <div class="gap"></div>
+              <h2>PW1 — Rosario T. Lindayag</h2>
+              <p class="ln ind">Night kiosk attendant</p>
+              <div class="gap"></div>
+              <h2>Expected testimony (per JA)</h2>
+              <p class="ln">Saw a man in a dark jacket near the east</p>
+              <p class="ln">gate shortly before the commotion.</p>
+              <p class="ln">Recognized his build and side profile only.</p>
+              <p class="ln">Did not see the actual stabbing.</p>
+              <div class="gap"></div>
+              <h2>Cross-exam points</h2>
+              <p class="ln">Exh. “A” — Sinumpaang Salaysay:</p>
+              <p class="ln ind2">prior description of the assailant</p>
+              <p class="ln">Exh. “B” — Sketch:</p>
+              <p class="ln ind2">witness position at the kiosk</p>
+              <p class="ln">Exh. “C” — Photos (SOCO):</p>
+              <p class="ln ind2">lighting near the gate</p>
+              <div class="gap"></div>
+              <h2>Defense note</h2>
+              <p class="ln">Visibility, distance, stress: weak I.D.</p>
+              <p class="ln">Altercation came first: no treachery.</p>
+              <p class="ln ink2 fresh">No proof of planning: no evid. premed.</p>
+            </div>
+          </section>
+        </div>
+
+        <svg class="ribbon" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="satin" x1="14" y1="0" x2="26" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="skewX(1.43)">
+              <stop offset="0" stop-color="#4a0f15"/><stop offset=".09" stop-color="#6e1b23"/>
+              <stop offset=".5" stop-color="#78212b"/><stop offset=".91" stop-color="#6a1a22"/><stop offset="1" stop-color="#450e14"/>
+            </linearGradient>
+            <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+              <stop offset=".14" stop-color="#ffe3e6" stop-opacity="0"/><stop offset=".24" stop-color="#ffe3e6" stop-opacity=".16"/>
+              <stop offset=".34" stop-color="#ffe3e6" stop-opacity="0"/><stop offset=".64" stop-color="#ffe3e6" stop-opacity="0"/>
+              <stop offset=".72" stop-color="#ffe3e6" stop-opacity=".1"/><stop offset=".8" stop-color="#ffe3e6" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="satin-shade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".035" stop-color="#000" stop-opacity=".1"/>
+              <stop offset=".9" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/>
+            </linearGradient>
+          </defs>
+          <path d="M14.5 0 C15.5 380 28 760 39.5 1000 L50.5 1000 C39 760 26.5 380 25.5 0 Z" fill="url(#satin)"/>
+          <path d="M14.5 0 C15.5 380 28 760 39.5 1000 L50.5 1000 C39 760 26.5 380 25.5 0 Z" fill="url(#sheen)"/>
+          <path d="M14.5 0 C15.5 380 28 760 39.5 1000 L50.5 1000 C39 760 26.5 380 25.5 0 Z" fill="url(#satin-shade)"/>
+        </svg>
+        <svg class="tail" viewBox="0 0 100 80" aria-hidden="true">
+          <defs>
+            <linearGradient id="satin-t" x1="39.5" y1="0" x2="50.5" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#4a0f15"/><stop offset=".09" stop-color="#6e1b23"/>
+              <stop offset=".5" stop-color="#78212b"/><stop offset=".91" stop-color="#6a1a22"/><stop offset="1" stop-color="#450e14"/>
+            </linearGradient>
+            <linearGradient id="fold-t" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="40">
+              <stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".25" stop-color="#000" stop-opacity=".05"/>
+              <stop offset=".31" stop-color="#000" stop-opacity=".35"/><stop offset=".42" stop-color="#000" stop-opacity=".08"/>
+              <stop offset="1" stop-color="#000" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M39.5 0 L50.5 0 L50.8 13 C51.5 24 56 34 64 42 L77 54.5 L66.4 59.4 L56.4 49.9 C47.5 41 40.2 28 39.8 13 Z" fill="url(#satin-t)"/>
+          <path d="M39.5 0 L50.5 0 L50.8 13 C51.5 24 56 34 64 42 L77 54.5 L66.4 59.4 L56.4 49.9 C47.5 41 40.2 28 39.8 13 Z" fill="url(#fold-t)"/>
+        </svg>
+
+      </div>
+    </div>
+    <div class="pen">
+          <svg viewBox="-6 0 366 48" aria-hidden="true">
+            <defs>
+              <linearGradient id="resin" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#5a5d68"/><stop offset=".18" stop-color="#23252c"/>
+                <stop offset=".6" stop-color="#0d0e12"/><stop offset="1" stop-color="#030304"/>
+              </linearGradient>
+              <linearGradient id="gilt" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f6e2ad"/><stop offset=".4" stop-color="#cfab62"/>
+                <stop offset=".75" stop-color="#9b7a3a"/><stop offset="1" stop-color="#6c5222"/>
+              </linearGradient>
+            </defs>
+            <path d="M16 8 L232 7.5 L232 40.5 L16 40 C3 40 3 8 16 8 Z" fill="url(#resin)"/>
+            <path d="M0 5.6 L120 5.6 L120 42.4 L0 42.4 C-6 42.4 -6 5.6 0 5.6 Z" fill="url(#resin)"/>
+            <rect x="117" y="5.6" width="3" height="36.8" fill="url(#gilt)"/>
+            <rect x="14" y="20.5" width="88" height="7" rx="3.5" fill="url(#gilt)"/>
+            <circle cx="101" cy="24" r="4" fill="url(#gilt)"/>
+            <path d="M2 10.8 L116 10.6" stroke="#fff" stroke-opacity=".26" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="225" y="7.6" width="3" height="32.8" fill="url(#gilt)" opacity=".9"/>
+            <path d="M232 9.5 L238 9.8 L238 38.2 L232 38.5 Z" fill="#1c1d22"/>
+            <path d="M238 10 L290 13.5 Q294 14 294 16 L294 32 Q294 34 290 34.5 L238 38 Z" fill="url(#resin)"/>
+            <path d="M292 15.5 C303 15 309 16.2 315 18.2 C331 20.6 345 23.1 355 23.8 Q357 24 355 24.2 C345 24.9 331 27.4 315 29.8 C309 31.8 303 33 292 32.5 Z" fill="url(#gilt)"/>
+            <path d="M297 18.5 C305 18.8 312 20 318 21.4 M297 29.5 C305 29.2 312 28 318 26.6" stroke="#7a5d27" stroke-width=".7" fill="none" opacity=".7"/>
+            <circle cx="322" cy="24" r="1.6" fill="#3b2c10"/>
+            <path d="M323.6 24 L354.5 24" stroke="#3b2c10" stroke-width=".8"/>
+            <path d="M124 13 L222 12.6" stroke="#fff" stroke-opacity=".3" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M242 14.6 L288 17.4" stroke="#fff" stroke-opacity=".2" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+  </div>
+
+  <h1 class="soon">Coming soon.</h1>
+</main>
+
+<footer>
+  <p class="notice">The case, names, places and events shown are fictional. Any resemblance to real persons or cases is coincidental.</p>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="hand" x="-3%" y="-8%" width="106%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency=".012 .06" numOctaves="2" seed="7" result="warp"/>
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="moved"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="3" result="grain"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.7 1.22" result="density"/>
+    <feComposite in="moved" in2="density" operator="in"/>
+  </filter>
+</svg>
+
+<script>
+  if (document.documentElement.classList.contains("js")) {
+    document.fonts.ready.then(function () { document.documentElement.classList.add("writing"); });
+  }
+</script>
+</body>
+</html>
